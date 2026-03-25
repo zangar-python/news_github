@@ -1,0 +1,22 @@
+{% extends 'main/header.html' %}
+<!-- {% load static %} -->
+
+{% block title %} Market {% endblock %}
+
+{% block header %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+{% endblock %}
+
+{% block content %}
+<h1>Products :</h1>
+{% for i in products %}
+    <div class="prod">
+        {{i.name}}
+        {{i.id}}
+        <p class="price">{{i.price}}</p> 
+        {{i.info}}
+        <button>Buy</button>
+    </div>
+    <hr>
+{% endfor %}
+{% endblock %}

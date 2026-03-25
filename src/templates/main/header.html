@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Склад товаров -- {% block title %} управление товарами {% endblock %}</title>
+    <script src="{% static 'js/htmx.min.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'css/global.css' %} ">
+    {% block header %}
+    {% endblock %}
+</head>
+<body>
+    {% block content %}
+    <h1>Добро пожаловать</h1>
+    {% endblock %}
+    {% block nav %}
+        <nav>
+            <a href="/">главная</a>
+            <a href="/market/">маркет</a>
+            <a href="/quantities/">вопросы</a>
+        </nav>
+    {% endblock %}
+
+    {% block footer %}
+    {% endblock %}
+</body>
+</html>

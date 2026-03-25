@@ -1,0 +1,28 @@
+<div id="enter" >
+
+<h3 style="color: red;" id="message"> {{message}} </h3>
+
+
+<br>
+{% if quantities %}
+
+<div id="quantities">
+
+    {% for elem in quantities %}
+        <div class="quantity">
+            <a href="/quantity/{{elem.id}}/"> {{elem.title}}</a>
+            {% if is_staff %}
+            <form hx-get="/block/quantity/{{elem.id}}/delete/" hx-target="#quantities" >
+                <button type="submit" >delete</button>
+            </form>
+            {% endif %}
+        </div>
+        <hr>
+    {% endfor %}
+</div>
+
+{% else %}
+<h2>Актуальных вопросов нету</h2>
+{% endif %}
+
+</div>

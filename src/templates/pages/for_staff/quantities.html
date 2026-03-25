@@ -1,0 +1,21 @@
+{% extends 'main/header.html' %}
+
+{% block title %}
+Вопросы
+{% endblock %}
+
+{% block content %}
+
+{% if is_staff %}
+
+<form hx-post="/block/quantity/" hx-target="#enter">
+    {% csrf_token %}
+    <input type="text" name="title" placeholder="title" >
+    <input type="text" name="text" placeholder="text">
+    <button type="submit">submit</button>
+</form>
+{% endif %}
+
+{% include 'blocks/_enter_quantity.html' %}
+
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'main/header.html' %}
+
+{% block title %}
+регистрация
+{% endblock %}
+
+{% block content %}
+<div class="login">
+{% include 'blocks/_message.html' %}
+<form hx-post="/auth/block/register/" hx-target=".message">
+    {% csrf_token %}
+    <input type="text" name="username" >
+    <input type="password" name="password" >
+    <button type="submit">register</button>
+</form>
+</div>
+{% endblock %}
